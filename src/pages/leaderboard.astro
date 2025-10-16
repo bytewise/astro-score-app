@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+import Navigation from '../components/Navigation.vue';
+import LeaderboardTable from '../components/LeaderboardTable.vue';
+import LeaderboardSlideshow from '../components/LeaderboardSlideshow.vue';
+import Footer from '../components/Footer.vue';
+
+const url = new URL(Astro.request.url);
+const mode = url.searchParams.get('mode') || 'table';
+---
+
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Leaderboard - Popquiz</title>
+  </head>
+  <body>
+    {mode === 'slideshow' ? (
+      <LeaderboardSlideshow client:load />
+    ) : (
+      <>
+        <header class="border-b border-slate-800/80">
+          <div class="container-max py-6">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h1 class="text-2xl font-semibold tracking-tight">Live Leaderboard</h1>
+                <p class="text-slate-400">Huidige stand van de quiz</p>
+              </div>
+              <a href="/leaderboard?mode=slideshow" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-medium">
+                Presentatiemodus
+              </a>
+            </div>
+            <Navigation client:load />
+          </div>
+        </header>
+
+        <main class="container-max py-8">
+          <LeaderboardTable client:load />
+        </main>
+
+        <Footer />
+      </>
+    )}
+  </body>
+</html>

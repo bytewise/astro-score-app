@@ -1,0 +1,33 @@
+---
+import '../styles/global.css';
+import Navigation from '../components/Navigation.vue';
+import RoundManagement from '../components/RoundManagement.vue';
+import Footer from '../components/Footer.vue';
+---
+
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Rondes Beheren - Popquiz</title>
+  </head>
+  <body>
+    <header class="border-b border-slate-800/80">
+      <div class="container-max py-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h1 class="text-2xl font-semibold tracking-tight">Rondes Beheren</h1>
+            <p class="text-slate-400">Voeg rondes toe, bewerk en verwijder ze</p>
+          </div>
+        </div>
+        <Navigation client:load />
+      </div>
+    </header>
+
+    <main class="container-max py-8">
+      <RoundManagement client:load />
+    </main>
+
+    <Footer />
+  </body>
+</html>

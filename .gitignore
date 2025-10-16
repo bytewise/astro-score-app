@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Astro build output
+.dist/
+dist/
+.astro/
+
+# Database
+.data/
+
+# Env
+.env*
+
+# OS & editor
+.DS_Store
+.idea/
+.vscode/
